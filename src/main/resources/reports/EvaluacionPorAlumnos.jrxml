@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4d573328-72d5-46ee-a7eb-9517b7290591">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MySQL_LocalHost_EvaluacionDocente"/>
+	<style name="Table_TH" mode="Opaque" backcolor="#B1B2B3">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#B1B2B3">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_TH" mode="Opaque" backcolor="#B1B2B3">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_CH" mode="Opaque" backcolor="#B1B2B3">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Empty Dataset1" uuid="831ddac1-3327-4a19-ba51-e22eaac43adb"/>
+	<subDataset name="dsEvaluacionAlumnos" uuid="f1bf6148-f3cc-41fc-8070-646e09d9d0c4">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<parameter name="totalInscritos" class="java.lang.String"/>
+		<parameter name="totalEvaluados" class="java.lang.String"/>
+		<parameter name="totalPorcentaje" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="materiaNombre" class="java.lang.String"/>
+		<field name="materiaClave" class="java.lang.String"/>
+		<field name="grupoClave" class="java.lang.String"/>
+		<field name="inscritos" class="java.lang.Integer"/>
+		<field name="evaluados" class="java.lang.Integer"/>
+		<field name="porcentajeEvaluados" class="java.lang.String"/>
+		<variable name="sumInscritos" class="java.lang.Integer" calculation="Sum">
+			<variableExpression><![CDATA[$F{inscritos}]]></variableExpression>
+			<initialValueExpression><![CDATA[0]]></initialValueExpression>
+		</variable>
+		<variable name="sumEvaluaron" class="java.lang.Integer" calculation="Sum">
+			<variableExpression><![CDATA[$F{evaluados}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<subDataset name="dsAspectosEvaluados" uuid="2f57b6a9-7f1b-4580-8f9d-759ea6fb3c50">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<parameter name="puntajeGeneral" class="java.lang.String"/>
+		<parameter name="puntajeTextoGeneral" class="java.lang.String"/>
+		<parameter name="letraAspecto" class="java.lang.String"/>
+		<parameter name="promedio" class="java.lang.Double"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="aspectoEvaluado" class="java.lang.String"/>
+		<field name="puntajeValor" class="java.lang.String"/>
+		<field name="puntajeTexto" class="java.lang.String"/>
+		<field name="promedio" class="java.lang.Double"/>
+		<field name="letraAspecto" class="java.lang.String"/>
+		<variable name="sumPuntaje" class="java.lang.Double" calculation="Sum">
+			<variableExpression><![CDATA[$F{promedio}]]></variableExpression>
+		</variable>
+		<variable name="countPromedio" class="java.lang.Integer" calculation="Count">
+			<variableExpression><![CDATA[$F{promedio}]]></variableExpression>
+		</variable>
+		<variable name="avgPromedioFinal" class="java.lang.Double">
+			<variableExpression><![CDATA[$V{countPromedio} != 0 ? $V{sumPuntaje} / $V{countPromedio} : 0.0]]></variableExpression>
+		</variable>
+	</subDataset>
+	<parameter name="nombreDocente" class="java.lang.String"/>
+	<parameter name="periodo" class="java.lang.String"/>
+	<parameter name="imagenSuperior" class="java.lang.String"/>
+	<parameter name="imagenInferior" class="java.lang.String"/>
+	<parameter name="dsEvaluacionAlumnos" class="net.sf.jasperreports.engine.data.JRBeanArrayDataSource"/>
+	<parameter name="dsAspectosEvaluados" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="aspectosEvaluadosList" class="java.util.List"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT 1;]]>
+	</queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="122" splitType="Stretch">
+			<image onErrorType="Blank">
+				<reportElement x="0" y="0" width="550" height="30" uuid="02333969-954d-454b-ab45-9a019aa7c4fe"/>
+				<imageExpression><![CDATA[$P{imagenSuperior}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="167" y="30" width="220" height="30" uuid="77fc42e1-48ad-4a2e-914c-9720e7d939b8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Evaluación por Alumnos]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="167" y="60" width="220" height="16" uuid="7ecde89c-d147-4dd6-9fbd-a89424104fe5"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Periodo: " + $P{periodo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="167" y="76" width="220" height="16" uuid="71a5f123-9b3f-4c2d-976b-07b9bcf42847"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Docente: " + $P{nombreDocente}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="340" y="92" width="210" height="30" backcolor="#B1B2B3" uuid="9be48931-039f-4e29-bc38-fdd2f8d4d325"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="340" y="92" width="205" height="30" uuid="4553efe4-613f-445d-85ef-2e1f701c0c18"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Alumnos]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="92" width="340" height="30" backcolor="#B1B2B3" uuid="8180917f-bc73-43e5-8bd4-55488a195485"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="92" width="330" height="30" uuid="27dc3f65-1418-4128-bec2-a7570c5ab4c5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Materias]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="90" splitType="Stretch">
+			<componentElement>
+				<reportElement x="0" y="0" width="550" height="90" uuid="50f45eb5-0d76-484e-bb57-f952235fbce1">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="dsEvaluacionAlumnos" uuid="46cffaa7-a790-41de-9f1b-28f8a4a240d8">
+						<dataSourceExpression><![CDATA[$P{dsEvaluacionAlumnos}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="190" uuid="39d20a99-a404-472f-84eb-cd4e209b2b2e">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+						<jr:tableFooter style="Table_TH" height="30" rowSpan="1">
+							<box>
+								<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<staticText>
+								<reportElement x="0" y="0" width="190" height="30" uuid="8fe82c50-52b6-427f-bd78-34cbe5610747">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement>
+									<font isBold="true"/>
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<text><![CDATA[Totales]]></text>
+							</staticText>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="190" height="30" uuid="59c2e42c-ab8b-40a7-9002-e5dc0d5ace30"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Nombre completo de la materia]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="190" height="30" uuid="ec29b0d4-5f74-4370-8377-7f8b60ed8960">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+								</reportElement>
+								<textElement>
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{materiaNombre}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="d68b5695-ac0c-4502-9fc0-95ab1c104ac5">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+						<jr:tableFooter style="Table_TH" height="30" rowSpan="1">
+							<box>
+								<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="80" height="30" uuid="83804359-cd3e-4916-8ffb-7b3b8ea71d6a"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Clave]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="80" height="30" uuid="7435a115-79bc-4102-8e55-cde0dd24c981"/>
+								<textElement>
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{materiaClave}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="70" uuid="08b31362-3b94-44f2-83c4-b453a121b78b">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+						<jr:tableFooter style="Table_TH" height="30" rowSpan="1">
+							<box>
+								<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="70" height="30" uuid="95163223-c615-496e-89b6-9c02c7b8fa64"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Grupo]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="70" height="30" uuid="608203d9-e9ff-495e-b5e5-5b3b7138fd00"/>
+								<textElement>
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{grupoClave}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="60" uuid="00b2d314-b77e-4005-ae03-83ca331110a1">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+						<jr:tableFooter style="Table_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="60" height="30" uuid="61d9d3f1-ffd9-4ca2-b8e5-a774909e1781">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+								</reportElement>
+								<textElement>
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{sumInscritos}]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="60" height="30" uuid="9d052cb0-7ead-46fe-8b39-30462b60430e"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Inscritos]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="60" height="30" uuid="1dc9d16d-0209-4fcc-b0f4-caa72e025c6d"/>
+								<textElement>
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{inscritos}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="60" uuid="cc154de8-0315-4422-a699-605cdeef411d">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+						<jr:tableFooter style="Table_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="60" height="30" uuid="147885ba-1462-42ac-9212-415a7c35e5c1"/>
+								<textFieldExpression><![CDATA[$V{sumEvaluaron}]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="60" height="30" uuid="dc34e193-3ec2-4f5b-80b8-834e00dfb458"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Evaluaron]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="60" height="30" uuid="59ebfbb0-b4a5-4bae-a1fb-70bfd3e47618"/>
+								<textElement>
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{evaluados}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90" uuid="598187fb-a022-49f7-bd2b-84a81deedb1d">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column6"/>
+						<jr:tableFooter style="Table_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="90" height="30" uuid="98397dfd-a3fe-4833-b3f5-85a014457b8b"/>
+								<textFieldExpression><![CDATA[(Math.round( ($V{sumEvaluaron} * 100.0) / $V{sumInscritos} )) + "%"]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="90" height="30" uuid="3feb41a9-2c9d-4177-96c8-9ee779028abb"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Porcentaje de evaluados]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="90" height="30" uuid="9ca2c213-1141-455a-8d50-81c187bdc91c"/>
+								<textElement>
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{porcentajeEvaluados}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="3" splitType="Stretch"/>
+		<band height="93">
+			<componentElement>
+				<reportElement x="0" y="1" width="550" height="89" uuid="581ebaa8-43c3-4af0-990a-895329433d8f">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="dsAspectosEvaluados" uuid="e48b5788-c07f-4a52-9de0-b8d7a02b55f5">
+						<dataSourceExpression><![CDATA[$P{dsAspectosEvaluados}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="400" uuid="66cffeff-739f-4389-9ba4-8f1c39f3ed28">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+						<jr:tableFooter style="Table 1_TH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="400" height="30" uuid="0121af96-d7db-4b47-a0f5-41782e0d9611"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Promedio General]]></text>
+							</staticText>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table 1_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="400" height="30" uuid="bade535a-3c6f-4e93-a6d8-89e1d897f344"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Aspectos Evaluados]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table 1_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="400" height="30" uuid="a410f7d1-a073-4682-ab37-c354d25d72c0">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+								</reportElement>
+								<textElement verticalAlignment="Middle">
+									<paragraph leftIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{aspectoEvaluado}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="4bcfc9d7-2529-4927-8598-20ec2359d792">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+						<jr:tableFooter style="Table 1_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="80" height="30" uuid="31b8f30f-678a-4562-88c4-72c74026c908"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[new java.text.DecimalFormat("#0.0").format($V{avgPromedioFinal})]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table 1_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="80" height="30" uuid="b616ca30-a2dc-4604-b941-fc9922c07cc2"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Puntaje]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table 1_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="80" height="30" uuid="630c97a7-5a9a-46d6-8995-578205e6ccbd"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{puntajeValor}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="70" uuid="760950ce-781f-47fd-8b1f-5fb5bddcfdda">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+						<jr:tableFooter style="Table 1_TH" height="30" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="70" height="30" uuid="724bef91-b1c4-43ee-a798-abdcadc0823e"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{avgPromedioFinal} <= 1.2 ? "Muy bien" :
+        ($V{avgPromedioFinal} <= 2.0 ? "Bien" :
+        ($V{avgPromedioFinal} <= 3.0 ? "Regular" :
+        ($V{avgPromedioFinal} <= 4.0 ? "Deficiente" :
+        "Muy deficiente")))]]></textFieldExpression>
+							</textField>
+						</jr:tableFooter>
+						<jr:columnHeader style="Table 1_CH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="70" height="30" uuid="6cad6916-c42a-4afc-99df-496251bc55c7"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Calificación]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table 1_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="70" height="30" uuid="abb31462-bcca-4fe1-b3f8-0c6d7a7429d9"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{puntajeTexto}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="1" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="232" splitType="Stretch">
+			<barChart>
+				<chart>
+					<reportElement x="0" y="0" width="550" height="118" uuid="789c006d-f3a6-4130-b327-94bebc6c7cdd"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<dataset>
+						<datasetRun subDataset="dsAspectosEvaluados" uuid="73e6c8cd-1601-48f7-b114-4dbb84ae6949">
+							<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{aspectosEvaluadosList})]]></dataSourceExpression>
+						</datasetRun>
+					</dataset>
+					<categorySeries>
+						<seriesExpression><![CDATA["Puntaje"]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{letraAspecto}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{promedio}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<barPlot>
+					<plot/>
+					<itemLabel/>
+					<categoryAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" verticalTickLabels="true" axisLineColor="#000000"/>
+					</valueAxisFormat>
+					<rangeAxisMinValueExpression><![CDATA[0]]></rangeAxisMinValueExpression>
+					<rangeAxisMaxValueExpression><![CDATA[5]]></rangeAxisMaxValueExpression>
+				</barPlot>
+			</barChart>
+			<line direction="BottomUp">
+				<reportElement x="172" y="150" width="207" height="1" uuid="c854b250-f606-45c1-bb96-588002401b45"/>
+			</line>
+			<staticText>
+				<reportElement x="226" y="160" width="100" height="20" uuid="505f7222-2de4-4890-ac4b-41d15953f6c7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Lic. Anthea Amador Carrizosa]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="226" y="180" width="100" height="20" uuid="cc70dadc-ce16-4186-a514-319e1aae5ed8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Subdirectora Académica]]></text>
+			</staticText>
+			<image onErrorType="Blank">
+				<reportElement x="2" y="200" width="550" height="30" uuid="a5baaa0b-ac9d-4132-b900-d83981e975cb"/>
+				<imageExpression><![CDATA[$P{imagenInferior}]]></imageExpression>
+			</image>
+		</band>
+	</summary>
+</jasperReport>
